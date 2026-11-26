@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d32">
+  <title>Świąteczne Losowanie Prezentów</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">✦ RODZINNA TRADYCJA ✦</div>
+      <h1>Świąteczne<br><span>Losowanie</span></h1>
+      <p>Zakręć kołem i odkryj, komu kupujesz prezent!</p>
+      <div class="hero-decor">🎄　🎁　🎅</div>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="kicker">KROK 1</p><h2>Uczestnicy zabawy</h2></div>
+        <span class="count" id="participantCount">7 osób</span>
+      </div>
+      <form id="participantForm" class="add-form">
+        <label class="sr-only" for="participantName">Imię uczestnika</label>
+        <input id="participantName" type="text" maxlength="40" placeholder="Dodaj kolejną osobę..." autocomplete="off" required>
+        <button class="button button-add" type="submit">＋ Dodaj</button>
+      </form>
+      <ul id="participantList" class="participant-list"></ul>
+      <p class="hint">Gotowe imiona możesz dowolnie usuwać lub uzupełniać własnymi.</p>
+    </section>
+
+    <section class="panel wheel-panel">
+      <div class="section-heading">
+        <div><p class="kicker">KROK 2</p><h2>Czas na losowanie!</h2></div>
+        <span class="wheel-emoji">🎡</span>
+      </div>
+      <p class="wheel-intro">Koło zakręci się osobno dla każdej osoby. Zobaczycie wyniki po kolei.</p>
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="600" height="600" aria-label="Koło losujące uczestników"></canvas>
+        <div class="wheel-center">🎄</div>
+      </div>
+      <div class="current-turn" id="currentTurn">Wszyscy gotowi? Zaczynamy!</div>
+      <div class="spin-status" id="spinStatus">Dodaj co najmniej 2 osoby, aby losować.</div>
+      <div class="actions">
+        <button id="drawButton" class="button button-primary" type="button">✨ ZAKRĘĆ KOŁEM</button>
+        <button id="resetDrawButton" class="button button-quiet" type="button">Nowe losowanie</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="resultsSection" class="panel results-panel" hidden>
+      <div class="section-heading">
+        <div><p class="kicker">WYNIKI</p><h2>Świąteczne pary</h2></div>
+        <span class="wheel-emoji">🎁</span>
+      </div>
+      <p class="results-intro">Wyniki są jawne i widoczne dla całej rodziny.</p>
+      <div id="results" class="results-grid"></div>
+      <div class="actions"><button id="copyButton" class="button button-add" type="button">⧉ Kopiuj wyniki</button></div>
+      <p id="copyMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <footer>☃️ Wesołych Świąt i mnóstwa radości! ☃️</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
